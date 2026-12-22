@@ -1,0 +1,39 @@
+# Paper test of QuantDesk's Noise Band (bot/noise_paper.py). Paper money only: it never connects to a broker.
+# It replays each session after it closes, so late or skipped runs don't change the record.
+name: noise-paper
+
+on:
+  schedule:
+    - cron: "40 21 * * 1-5"   # after the close (16:40 ET in winter, 17:40 in summer)
+    - cron: "10 1 * * 2-6"    # backup, same evening
+    - cron: "10 12 * * 1-5"   # backup, before the next open
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noise-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - name: Update the paper record
+        run: python bot/noise_paper.py
+      - name: Save it
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add state/noise-paper.json state/noise-paper.md
+          git diff --cached --quiet && exit 0
+          git commit -m "noise band paper update [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1

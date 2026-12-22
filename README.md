@@ -18,6 +18,7 @@ Every bar it:
 |---|---|
 | `bot/cloud_bot.py` | The bot (Python standard library only) |
 | `.github/workflows/paper-bot.yml` | Runs the bot on GitHub every ~5 min, free |
+| `bot/noise_paper.py` | Paper test of QuantDesk's Noise Band, 1x and 2x triggers. Record: `state/noise-paper.md`, updated after each session |
 | `live-quant-tracker.html` | Phone-friendly bot dashboard |
 | `news-app.html` | **News Radar:** live headlines scored bullish / bearish for MNQ, with impact level |
 | `bot/news.py` | The headline scorer (topics, impact, direction) used by the bot, the server and the page |
