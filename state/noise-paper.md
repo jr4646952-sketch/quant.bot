@@ -4,13 +4,13 @@ Started 2026-12-22 13:41 New York time. Paper money, 1 MNQ, after fees and slipp
 
 | Trigger | Trades | Wins | Net | Average | Worst trade | Max drawdown |
 |---|---|---|---|---|---|---|
-| **1× (on test)** | 0 | 0 | +$0 | n/a | n/a | $0 |
+| **1× (on test)** | 1 | 1 | +$369 | +$369 | +$369 | $0 |
 | 2× (original) | 0 | 0 | +$0 | n/a | n/a | $0 |
 
 For comparison, the 2021 to 2026 backtest averaged +$30 a trade at 1× and +$34 at 2×, with a worst drawdown of $5,043 at 1×. Results swing a lot from trade to trade, so a few weeks can show the test is broken but can't prove an edge.
 
 | Session | 1× | 2× |
 |---|---|---|
-| Waiting for the first session to finish | | |
+| 2026-12-23 | BUY 27,957.50 → 28,143.00 (close) +$369 | no trade |
 
 Not financial advice.
