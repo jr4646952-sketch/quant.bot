@@ -11,6 +11,7 @@ For comparison, the 2021 to 2026 backtest averaged +$30 a trade at 1× and +$34 
 
 | Session | 1× | 2× |
 |---|---|---|
+| 2026-12-24 | no trade | no trade |
 | 2026-12-23 | BUY 27,957.50 → 28,143.00 (close) +$369 | no trade |
 
 Not financial advice.
